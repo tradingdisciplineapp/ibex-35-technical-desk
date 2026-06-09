@@ -1,0 +1,15 @@
+{
+  "SAN.MC": {
+    "forwardPE": 8.5,
+    "trailingPE": 9.2,
+    "dividendYield": 0.035,
+    "revenueGrowth": 0.06,
+    "earningsGrowth": 0.08,
+    "profitMargins": 0.18,
+    "returnOnEquity": 0.13,
+    "debtToEquity": 120,
+    "targetMeanPrice": 11.25,
+    "recommendationMean": 2.1,
+    "source": "Proveedor interno / ejemplo"
+  }
+}

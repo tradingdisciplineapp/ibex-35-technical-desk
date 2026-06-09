@@ -1,0 +1,12 @@
+{
+  "name": "ibex-analyst-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IBEX 35 technical screening dashboard based on moving averages and volume.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IBEX 35 Technical Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Mesa tecnica</p>
+          <h1>IBEX 35 Technical Desk</h1>
+        </div>
+        <div class="topbar-actions">
+          <select id="modeFilter" aria-label="Enfoque de inversion">
+            <option value="overall">Ranking general</option>
+            <option value="shortTerm">Corto plazo</option>
+            <option value="longTerm">Largo plazo</option>
+          </select>
+          <select id="signalFilter" aria-label="Filtro de senal">
+            <option value="all">Todas</option>
+            <option value="candidata">Entradas corto</option>
+            <option value="largo">Largo plazo</option>
+            <option value="vigilancia">Vigilancia</option>
+            <option value="neutral">Esperar</option>
+            <option value="descartar">Descartar</option>
+          </select>
+          <a class="icon-button secondary" href="/api/scan.csv" aria-label="Exportar CSV" title="Exportar CSV">CSV</a>
+          <button class="icon-button primary" id="refreshButton" type="button" title="Actualizar analisis">Analizar</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="summary-grid" aria-label="Resumen">
+          <article class="metric">
+            <span class="metric-label">Mejor corto plazo</span>
+            <strong id="bestName">-</strong>
+            <span id="bestMeta">Pendiente</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Mejor largo plazo</span>
+            <strong id="bestLongName">-</strong>
+            <span id="bestLongMeta">Pendiente</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Lectura mercado</span>
+            <strong id="marketTone">-</strong>
+            <span id="marketMeta">-</span>
+          </article>
+          <article class="metric risk">
+            <span class="metric-label">Enfoque</span>
+            <strong>Solo compra de acciones</strong>
+            <span>Sistema para detectar entradas de corto plazo y oportunidades de acumulacion a largo plazo</span>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="ranking-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Ranking</p>
+                <h2>Valores IBEX 35</h2>
+              </div>
+              <span id="statusBadge" class="status-badge">Listo</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Score</th>
+                    <th>Valor</th>
+                    <th>Senal</th>
+                    <th>Corto</th>
+                    <th>Largo</th>
+                    <th>Fund.</th>
+                    <th>Precio</th>
+                    <th>RSI</th>
+                    <th>ATR%</th>
+                    <th>Rel.60d</th>
+                    <th>D</th>
+                    <th>S</th>
+                    <th>M</th>
+                    <th>Entrada</th>
+                    <th>Stop</th>
+                  </tr>
+                </thead>
+                <tbody id="rankingBody">
+                  <tr>
+                    <td colspan="15" class="empty-state">Sin analisis cargado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="detail-panel" aria-label="Detalle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Detalle</p>
+                <h2 id="detailName">Seleccion</h2>
+              </div>
+              <span id="detailSignal" class="pill neutral">-</span>
+            </div>
+
+            <canvas id="priceChart" width="760" height="320" aria-label="Grafico tecnico"></canvas>
+
+            <div class="detail-grid">
+              <div>
+                <span>Precio</span>
+                <strong id="detailPrice">-</strong>
+              </div>
+              <div>
+                <span>Entrada</span>
+                <strong id="detailEntry">-</strong>
+              </div>
+              <div>
+                <span>Stop</span>
+                <strong id="detailStop">-</strong>
+              </div>
+              <div>
+                <span>Objetivo</span>
+                <strong id="detailTarget">-</strong>
+              </div>
+            </div>
+
+            <div class="signal-grid">
+              <article>
+                <span>Corto plazo</span>
+                <strong id="shortTermScore">-</strong>
+                <p id="shortTermDrivers">-</p>
+              </article>
+              <article>
+                <span>Largo plazo</span>
+                <strong id="longTermScore">-</strong>
+                <p id="longTermDrivers">-</p>
+              </article>
+              <article>
+                <span>Fundamental</span>
+                <strong id="fundamentalScore">-</strong>
+                <p id="fundamentalDrivers">-</p>
+              </article>
+            </div>
+
+            <div class="timeframe-stack">
+              <article class="tf-card">
+                <span>Diario</span>
+                <strong id="dailyScore">-</strong>
+                <p id="dailyReason">-</p>
+              </article>
+              <article class="tf-card">
+                <span>Semanal</span>
+                <strong id="weeklyScore">-</strong>
+                <p id="weeklyReason">-</p>
+              </article>
+              <article class="tf-card">
+                <span>Mensual</span>
+                <strong id="monthlyScore">-</strong>
+                <p id="monthlyReason">-</p>
+              </article>
+            </div>
+
+            <div class="thesis-box">
+              <p id="detailThesis">Ejecuta el analisis para ver una tesis tecnica.</p>
+              <p id="detailPlan">-</p>
+              <p id="detailIndicators">-</p>
+            </div>
+          </aside>
+        </section>
+
+        <footer>
+          <span>Datos: Yahoo Finance chart API y quoteSummary. Composicion: BME / MarketScreener, 2026-06-01.</span>
+          <span>Uso informativo. Requiere validacion, liquidez, riesgo y adecuacion personal antes de operar.</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
